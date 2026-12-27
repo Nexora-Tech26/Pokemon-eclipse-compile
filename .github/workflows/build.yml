@@ -1,4 +1,4 @@
-name: Compile Pokemon Asteria Part014
+name: Compile Pokemon Asteria Part015
 
 on:
   push:
@@ -34,7 +34,7 @@ jobs:
       - name: Download pinned PokéEmerald Expansion source
         run: git clone --depth 1 --branch 'expansion/1.18.0' https://github.com/rh-hideout/pokeemerald-expansion.git engine
 
-      - name: Apply Part014 map and title changes
+      - name: Apply Part015 map and title changes
         run: |
           python3 scripts/apply_part004.py --root engine
           python3 scripts/apply_part005.py
@@ -47,6 +47,7 @@ jobs:
           python3 scripts/apply_part012.py
           python3 scripts/apply_part013.py
           python3 scripts/apply_part014.py
+          python3 scripts/apply_part015.py
 
       - name: Compile GBA ROM
         working-directory: engine
@@ -60,13 +61,13 @@ jobs:
       - name: Verify and package ROM
         run: |
           test -s engine/pokeasteria.gba
-          cp engine/pokeasteria.gba Pokemon-Asteria-Part014.gba
-          python3 -c 'from pathlib import Path; p=Path("Pokemon-Asteria-Part014.gba"); b=p.read_bytes(); assert len(b)>1000000; print("ROM size:",len(b),"bytes"); print("Header title:",b[0xA0:0xAC])'
+          cp engine/pokeasteria.gba Pokemon-Asteria-Part015.gba
+          python3 -c 'from pathlib import Path; p=Path("Pokemon-Asteria-Part015.gba"); b=p.read_bytes(); assert len(b)>1000000; print("ROM size:",len(b),"bytes"); print("Header title:",b[0xA0:0xAC])'
 
       - name: Upload GBA
         uses: actions/upload-artifact@v4
         with:
-          name: Pokemon-Asteria-Part014
-          path: Pokemon-Asteria-Part014.gba
+          name: Pokemon-Asteria-Part015
+          path: Pokemon-Asteria-Part015.gba
           if-no-files-found: error
           retention-days: 30
