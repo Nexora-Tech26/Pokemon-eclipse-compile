@@ -1,4 +1,4 @@
-name: Compile Pokemon Eclipse Part008
+name: Compile Pokemon Eclipse Part009
 
 on:
   push:
@@ -34,13 +34,14 @@ jobs:
       - name: Download pinned PokéEmerald Expansion source
         run: git clone --depth 1 --branch 'expansion/1.18.0' https://github.com/rh-hideout/pokeemerald-expansion.git engine
 
-      - name: Apply Part008 map and title changes
+      - name: Apply Part009 map and title changes
         run: |
           python3 scripts/apply_part004.py --root engine
           python3 scripts/apply_part005.py
           python3 scripts/apply_part006.py
           python3 scripts/apply_part007.py
           python3 scripts/apply_part008.py
+          python3 scripts/apply_part009.py
 
       - name: Compile GBA ROM
         working-directory: engine
@@ -54,13 +55,13 @@ jobs:
       - name: Verify and package ROM
         run: |
           test -s engine/pokeeclipse.gba
-          cp engine/pokeeclipse.gba Pokemon-Eclipse-Part008.gba
-          python3 -c 'from pathlib import Path; p=Path("Pokemon-Eclipse-Part008.gba"); b=p.read_bytes(); assert len(b)>1000000; print("ROM size:",len(b),"bytes"); print("Header title:",b[0xA0:0xAC])'
+          cp engine/pokeeclipse.gba Pokemon-Eclipse-Part009.gba
+          python3 -c 'from pathlib import Path; p=Path("Pokemon-Eclipse-Part009.gba"); b=p.read_bytes(); assert len(b)>1000000; print("ROM size:",len(b),"bytes"); print("Header title:",b[0xA0:0xAC])'
 
       - name: Upload GBA
         uses: actions/upload-artifact@v4
         with:
-          name: Pokemon-Eclipse-Part008
-          path: Pokemon-Eclipse-Part008.gba
+          name: Pokemon-Eclipse-Part009
+          path: Pokemon-Eclipse-Part009.gba
           if-no-files-found: error
           retention-days: 30
